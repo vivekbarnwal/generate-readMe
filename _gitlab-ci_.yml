@@ -1,0 +1,14 @@
+stages:
+  - generate
+
+generate_readme:
+  stage: generate
+  image: python:3.9
+  script:
+    - pip install gitpython
+    - python generate_readme.py
+  artifacts:
+    paths:
+      - ReadMe.md
+  only:
+    - main
